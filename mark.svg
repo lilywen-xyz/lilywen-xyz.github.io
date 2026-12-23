@@ -1,9 +1,11 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
   <clipPath id="a"><rect width="64" height="64" rx="14"/></clipPath>
   <g clip-path="url(#a)">
-    <path fill="#1c4a3e" d="M0 0h64v38H0z"/>
-    <circle cx="32" cy="25" r="15" fill="#f2502c"/>
-    <path fill="#1d5f8a" d="M0 38h64v26H0z"/>
-    <path fill="#f2502c" d="M19 43h26v4H19zM23 51h18v4H23z"/>
+    <path fill="#dccba6" d="M0 0h64v34H0z"/>
+    <path fill="#3b7d6b" d="M0 27C9 22 13 10 24 10s18 13 40 16v10H0z"/>
+    <path fill="#183d34" d="M0 31c14-5 24 1 36-1s18-5 28-3v9H0z"/>
+    <path fill="#2f7fa8" d="M0 34h64v30H0z"/>
+    <path fill="#0b2b47" d="M0 34h64v10H52v8H38v-6H28v11H12v-9H0z"/>
+    <path fill="#face70" d="M15 38h4v5h-4zM21 46h4v5h-4zM43 41h4v5h-4z"/>
   </g>
 </svg>
