@@ -1,0 +1,20 @@
+* {box-sizing:border-box}
+body {margin:0; min-height:100vh; position:relative; overflow-x:hidden; color:var(--ink); background:var(--paper); font:18px/1.5 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif}
+h1,h2,p {margin:0; font-weight:400; text-wrap:pretty}
+h2 {font:400 13px/1.5 system-ui,sans-serif; color:var(--dim)}
+a {color:inherit; text-decoration:underline; text-decoration-color:color-mix(in srgb,currentColor 35%,transparent); text-decoration-thickness:1px; text-underline-offset:.22em}
+a:hover {text-decoration-color:currentColor}
+article p {font-size:16px; color:var(--dim)}
+canvas {position:absolute; inset:0; width:100%; height:100%; pointer-events:none}
+main {position:relative}
+:root {--paper:#dccba6; --ink:#14291f; --dim:#4c5441}
+h1 {font-size:34px; line-height:1.1; letter-spacing:-.015em}
+.intro {margin-top:14px; font-size:20px}
+canvas {position:fixed; inset:0 0 0 auto; width:60%; height:100vh}
+main {width:40%; min-height:100vh; display:flex; flex-direction:column; justify-content:center; padding:48px clamp(28px,4.5vw,90px) 48px clamp(28px,6vw,110px)}
+section {margin-top:48px; display:grid; gap:24px}
+@media(max-width:820px) {
+  canvas {position:absolute; inset:0 0 auto; width:100%; height:84vw}
+  main {display:block; width:auto; min-height:0; margin:0; padding:calc(84vw + 32px) 28px 48px}
+  section {margin-top:36px; padding:0} article {display:block}
+}
