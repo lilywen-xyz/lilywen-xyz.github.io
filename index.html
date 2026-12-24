@@ -65,13 +65,13 @@
             </a>
           </nav>
         </header>
-        <p class="intro">I’m a <mark>software engineer</mark> on the Agent Safety &amp; Alignment team at <a href="https://ai.meta.com/">Meta</a>. I’m also an <mark>independent AI safety researcher</mark>, currently working with <a href="https://mickens.seas.harvard.edu/">James Mickens</a> as part of the <a href="https://www.cbai.ai/ais-research-fellowship">CBAI fellowship</a>.</p>
+        <p class="intro">I’m a <mark>software engineer</mark> on the Agent Safety &amp; Alignment team within Applied AI at <a href="https://ai.meta.com/">Meta</a>. I’m also an <mark>independent AI safety researcher</mark>, currently working with <a href="https://mickens.seas.harvard.edu/">James Mickens</a> as part of the <a href="https://www.cbai.ai/ais-research-fellowship">CBAI fellowship</a>.</p>
         <p class="intro">I’m interested in studying the underlying propensities of AI models, along with multi-agent dynamics and underexplored threat models.</p>
       </div>
     </div>
     <section aria-labelledby="engineering">
       <h2 id="engineering">Engineering</h2>
-      <p>I red-teamed <a href="https://muse.ai/">Muse</a> and contributed to <mark>safety evaluations</mark> like SAVE-Bench (Safety-Aware Verbalization and Execution), a benchmark used in Meta’s <a href="https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report/">Muse Spark 1.1 evaluation report</a>.</p>
+      <p>I red-teamed <a href="https://muse.ai/">Muse</a> and helped build <mark>safety evaluations</mark> like SAVE-Bench (Safety-Aware Verbalization and Execution), a benchmark used in Meta’s <a href="https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report/">Muse Spark 1.1 evaluation report</a>.</p>
       <p>Previously, I led projects on <mark>Instagram Trust &amp; Safety</mark>, including <a href="https://about.instagram.com/blog/announcements/instagram-outages-and-account-status">Account Status</a> and <a href="https://transparency.meta.com/features/community-notes/">Community Notes</a>. I was also a full-stack Android engineer on Facebook’s <a href="https://www.facebook.com/fb-answers/understanding-facebooks-profile-lock-feature/">Locked Profile</a>.</p>
     </section>
     <section aria-labelledby="research">
@@ -129,6 +129,7 @@
         <span aria-hidden="true">pastry</span>
       </button> is <span class="favorite-title"><cite>Moonlight</cite>.</span><span class="favorite-title" hidden>“This Is How We Walk on the Moon” by Arthur Russell.</span><span class="favorite-title" hidden>kouign-amann.</span>
         <span hidden id="favorite-hint">Cycle through favorite movie, song, and pastry</span></p>
+      <canvas class="wave" aria-hidden="true"></canvas>
     </section>
   </main>
   <dialog class="lightbox" aria-label="Figure"><img alt=""></dialog>
@@ -210,6 +211,7 @@
     // Two whirls of small characters sit in the margins on either side of the text. Each is a spiral
     // that goes from orange at its centre to pale blue at the ends of its arms, and fades out before the text.
     // Where the margins are too narrow to hold them, nothing is drawn.
+    // A small wave in the same characters and colours closes the page under the last section.
     {
       const canvas = document.querySelector('.whirls'), main = document.querySelector('main'), ramp = ' .·:;~=+*x%#@';
       const stops = [[255, 128, 84], [245, 196, 84], [120, 200, 165], [120, 175, 230], [150, 170, 215]];
@@ -246,6 +248,28 @@
         }
       };
       new ResizeObserver(() => queued ||= requestAnimationFrame(draw)).observe(main);
+
+      // The wave: three wavy lines as wide as the text, orange on the left to blue on the right.
+      const wave = document.querySelector('.wave');
+      let span = 0;
+      const drawWave = () => {
+        const width = wave.clientWidth, height = wave.clientHeight;
+        if (width === span) return;
+        span = width;
+        const scale = Math.min(2, devicePixelRatio || 1), pen = wave.getContext('2d'), scatter = random(7);
+        wave.width = width*scale; wave.height = height*scale;
+        pen.scale(scale, scale); pen.font = '6px ui-monospace,Menlo,Consolas,monospace'; pen.textBaseline = 'top';
+        for (let y = 0; y < height; y += 6) for (let x = 0; x < width; x += 3.62) {
+          const along = x/width, ends = Math.min(1, along/.08, (1 - along)/.08);
+          let strength = 0;
+          for (let line = 0; line < 3; line++) strength = Math.max(strength, Math.exp(-Math.pow((y + 3 - 15 - line*14 - 11*Math.sin(x*.024 + line*.7))/3.9, 2))*(1.2 - line*.15));
+          strength *= ends;
+          if (strength < .1 || scatter() > strength*2.4 + .1) continue;
+          pen.fillStyle = colour(along*.95); pen.globalAlpha = Math.min(1, .5 + strength*.6);
+          pen.fillText(ramp[Math.min(ramp.length - 1, Math.floor(strength*ramp.length))], x, y);
+        }
+      };
+      new ResizeObserver(drawWave).observe(wave);
     }
   </script>
 </body>

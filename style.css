@@ -52,6 +52,8 @@ a:hover,a:focus-visible {
 .bio .intro {max-width:35em}
 /* Whirls drawn in the margins, behind everything else */
 .whirls {position:absolute;top:0;left:0;width:100%;pointer-events:none}
+/* A small wave that closes the page under the last section */
+.wave {display:block;width:100%;height:60px;margin-top:34px}
 main {position:relative}
 
 section:last-child {padding-bottom:64px}
