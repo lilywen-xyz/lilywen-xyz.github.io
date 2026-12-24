@@ -35,7 +35,7 @@ h2 {
 }
 a {
   color:inherit; text-decoration:underline; text-decoration-thickness:1px;
-  text-decoration-color:color-mix(in srgb,currentColor 35%,transparent); text-underline-offset:.22em;
+  text-decoration-color:color-mix(in srgb,currentColor 58%,transparent); text-underline-offset:.22em;
 }
 a:hover,a:focus-visible {
   color:#a33921;
