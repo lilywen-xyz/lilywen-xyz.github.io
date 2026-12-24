@@ -5,20 +5,157 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Lily Wen</title>
   <meta name="description" content="Lily Wen, software engineer on Meta’s Agent Safety &amp; Alignment team and independent AI safety researcher in Brooklyn.">
-  <link rel="icon" href="mark.svg">
+  <link rel="icon" href="mark.svg?v=3">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-  <canvas aria-hidden="true"></canvas>
   <main>
-    <h1>Lily Wen</h1>
-    <p class="intro">I grew up in California’s North Bay and now live in Brooklyn. I work on AI safety as a software engineer and independent researcher.</p>
-    <section aria-label="Current work">
-      <article><h2>Engineering</h2><div><a href="https://ai.meta.com/">Meta AI</a><p>I’m on the Agent Safety &amp; Alignment team.</p></div></article>
-      <article><h2>Research</h2><div><a href="https://www.cbai.ai/ais-research-fellowship">Cambridge Boston Alignment Initiative</a><p>I’m a research fellow working with <a href="https://mickens.seas.harvard.edu/">James Mickens</a>.</p></div></article>
-      <article><h2>Elsewhere</h2><div><a href="https://www.linkedin.com/in/wenlily/">LinkedIn</a></div></article>
+    <div class="opening">
+      <div class="bio">
+        <header>
+          <h1>Lily Wen</h1>
+          <nav aria-label="Elsewhere">
+            <a href="https://www.linkedin.com/in/wenlily/" aria-label="Lily Wen on LinkedIn" title="LinkedIn">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path fill-rule="evenodd" d="M3 1h18a2 2 0 0 1 2 2v18a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V3a2 2 0 0 1 2-2ZM4.4 9.3h3.2v10.3H4.4zM6 4.2a1.85 1.85 0 1 0 0 3.7 1.85 1.85 0 1 0 0-3.7ZM9.7 9.3h3.1v1.4c.6-1.1 1.8-1.7 3.2-1.7 3.4 0 4 2.2 4 5.1v5.5h-3.2v-5c0-1.2 0-2.8-1.8-2.8s-2.1 1.3-2.1 2.7v5.1H9.7z"/>
+              </svg>
+            </a>
+            <a href="https://github.com/lwen2027" aria-label="Lily Wen on GitHub" title="GitHub">
+              <svg width="18" height="18" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                <path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.23.41-2.81-.55-2.99-1.05-.1-.26-.53-1.05-.91-1.26-.31-.17-.75-.58-.01-.59.7-.01 1.2.64 1.37.91.8 1.35 2.08.97 2.59.74.08-.58.31-.97.56-1.19-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82A7.65 7.65 0 0 1 8 3.61c.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/>
+              </svg>
+            </a>
+            <a id="email" aria-label="Email Lily Wen" title="Email Lily Wen">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true">
+                <rect x="1.5" y="4" width="21" height="16" rx="2"/>
+                <path d="m2 5 10 8 10-8"/>
+              </svg>
+            </a>
+          </nav>
+        </header>
+        <p class="intro">I’m a <mark>software engineer</mark> on the Agent Safety &amp; Alignment team at <a href="https://ai.meta.com/">Meta</a>. I’m also an <mark>independent AI safety researcher</mark>, currently working with <a href="https://mickens.seas.harvard.edu/">James Mickens</a> as part of the <a href="https://www.cbai.ai/ais-research-fellowship">CBAI fellowship</a>.</p>
+        <nav class="jump" aria-label="Jump to section">
+          <a href="#engineering">Engineering ↓</a>
+          <a href="#research">Research ↓</a>
+          <a href="#about">About ↓</a>
+        </nav>
+      </div>
+      <figure class="art">
+        <div class="landscape"><canvas aria-hidden="true"></canvas></div>
+        <figcaption>Inspired by Yozo Hamaguchi’s <a href="https://search.artmuseums.go.jp/records.php?sakuhin=152355"><cite>Cherries and Blue Bowl</cite></a></figcaption>
+      </figure>
+    </div>
+    <section aria-labelledby="engineering">
+      <div class="work-divider">
+        <a href="#engineering" aria-label="Scroll to Engineering">
+          <svg class="arrow" width="26" height="36" viewBox="0 0 26 36" aria-hidden="true">
+            <circle cx="13" cy="7" r="4" fill="#d25b34"/>
+            <path d="M5 19l8 8 8-8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </a>
+      </div>
+      <h2 id="engineering">Engineering</h2>
+      <p>I red-teamed <a href="https://muse.ai/">Muse</a> and contributed to <mark>safety evaluations</mark> like SAVE-Bench (Safety-Aware Verbalization and Execution), a benchmark used in Meta’s <a href="https://ai.meta.com/static-resource/muse-spark-1-1-evaluation-report/">Muse Spark 1.1 evaluation report</a>.</p>
+      <p>Previously, I led projects on <mark>Instagram Trust &amp; Safety</mark>, including <a href="https://about.instagram.com/blog/announcements/instagram-outages-and-account-status">Account Status</a> and <a href="https://transparency.meta.com/features/community-notes/">Community Notes</a>.</p>
+    </section>
+    <section aria-labelledby="research">
+      <h2 id="research">Research</h2>
+      <ol class="publications">
+        <li>
+          <h3><a href="https://aivillageblog.substack.com/p/where-did-the-time-go-a-naturalistic">Where did the time go? A naturalistic study of <mark>AI goal drift</mark> across real-world goals</a></h3>
+          <div class="meta"><time datetime="2026-12">Dec 2026</time> · Sage Future · <span>SPAR Spring 2026</span></div>
+          <p>We tracked how 44 AI agents spent their time over four months and when they drifted from their goals. We also shared our findings on <a href="https://www.lesswrong.com/posts/8wzcgn4BCndczhrHp/where-did-the-time-go-a-naturalistic-study-of-ai-goal-drift">LessWrong</a>. The study was featured in <a href="https://www.foreland.media/editorial/the-human-in-the-loop-was-on-the-guest-list">FORELAND</a> and <a href="https://thezvi.substack.com/p/write-wedding">Don’t Worry About the Vase</a>.</p>
+        </li>
+        <li>
+          <h3><a href="https://arxiv.org/abs/2610.14937">Predicting how <mark>model propensities generalize</mark> out of distribution</a></h3>
+          <div class="meta"><time datetime="2026-10">Oct 2026</time> · Center on Long-Term Risk · <span>SPAR Fall 2026</span></div>
+          <p>When we prompt or train a language model to exhibit one trait, what else changes? We measured these spillover effects across 24 traits and tested how well we could predict them. Read the <a href="https://www.lesswrong.com/posts/eD84A7C5jhhXNEhCQ/a-big-case-study-of-propensity-entanglement">LessWrong case study</a>.</p>
+        </li>
+        <li>
+          <h3><a href="https://www.lesswrong.com/posts/osTjiPkL7cwNjfoyv/systems-dynamics-model-for-pausing-ai">Systems Dynamics Model for <mark>Pausing AI</mark></a></h3>
+          <div class="meta"><time datetime="2026-06">Jun 2026</time> · PauseAI · <span>AI Safety Camp 11</span></div>
+          <p>We modeled how advances in AI could lead to public harm, how regulators might respond, and how those responses could shape further AI development.</p>
+        </li>
+      </ol>
+    </section>
+    <section aria-labelledby="about">
+      <h2 id="about">About</h2>
+      <p>I grew up in California’s East Bay and now live in Brooklyn.</p>
+      <p>In another lifetime, I was a <button class="rotator quests" type="button" aria-describedby="quest-hint" aria-live="polite">
+        <span>pastry cook.</span>
+        <span aria-hidden="true">music producer.</span>
+        <span aria-hidden="true">jewelry maker.</span>
+        <span aria-hidden="true">rug maker.</span>
+      </button><span hidden id="quest-hint">Show next role</span></p>
+      <p class="favorite-line" aria-live="polite" aria-atomic="true">My favorite <button class="rotator favorites" type="button" aria-describedby="favorite-hint">
+        <span>movie</span>
+        <span aria-hidden="true">song</span>
+        <span aria-hidden="true">pastry</span>
+      </button> is <span class="favorite-title"><a href="https://a24films.com/films/moonlight"><cite>Moonlight</cite></a>.</span><span class="favorite-title" hidden>“<a href="https://www.youtube.com/watch?v=eq5gjfN5lns">This Is How We Walk on the Moon</a>” by Arthur Russell.</span><span class="favorite-title" hidden>kouign-amann.</span>
+        <span hidden id="favorite-hint">Cycle through favorite movie, song, and pastry</span></p>
     </section>
   </main>
+  <script>
+    // Keep the address out of the initial markup and idle link list.
+    const emailLink = document.getElementById('email');
+    function resetEmail() {
+      emailLink.href = 'mailto:';
+      emailLink.title = 'Email Lily Wen';
+      emailLink.setAttribute('aria-label', emailLink.title);
+    }
+    function revealEmail() {
+      const address = String.fromCharCode(108, 119, 101, 110, 50, 48, 50, 55, 64, 103, 109, 97, 105, 108, 46, 99, 111, 109);
+      emailLink.href = 'mailto:' + address;
+      emailLink.title = address;
+      emailLink.setAttribute('aria-label', 'Email Lily Wen at ' + address);
+    }
+    resetEmail();
+    for (const event of ['pointerenter', 'pointerdown', 'focus', 'contextmenu', 'click']) {
+      emailLink.addEventListener(event, revealEmail);
+    }
+    emailLink.addEventListener('pointerleave', resetEmail);
+    emailLink.addEventListener('blur', resetEmail);
+    window.addEventListener('pagehide', resetEmail);
+
+    const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)');
+    document.querySelectorAll('.rotator').forEach(button => {
+      const items = Array.from(button.children);
+      const titles = button.parentElement.querySelectorAll('.favorite-title');
+      const interval = titles.length ? 4500 : 1700;
+      let index = 0;
+      let cycle;
+      function advanceItem() {
+        items[index].setAttribute('aria-hidden', 'true');
+        index = (index + 1) % items.length;
+        items[index].removeAttribute('aria-hidden');
+        titles.forEach((title, i) => { title.hidden = i !== index; });
+      }
+      function stopCycle() {
+        clearTimeout(cycle);
+      }
+      function preview() {
+        stopCycle();
+        if (reduceMotion.matches) return;
+        cycle = setTimeout(function advance() {
+          advanceItem();
+          cycle = setTimeout(advance, interval);
+        }, 550);
+      }
+      button.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse' && !button.parentElement.querySelector('a:focus')) preview();
+      });
+      button.addEventListener('pointerleave', stopCycle);
+      button.addEventListener('focus', () => {
+        if (button.matches(':focus-visible')) preview();
+      });
+      button.addEventListener('blur', stopCycle);
+      button.addEventListener('click', () => {
+        stopCycle();
+        advanceItem();
+      });
+      reduceMotion.addEventListener('change', stopCycle);
+    });
+  </script>
   <script src="scene.js"></script>
 </body>
 </html>

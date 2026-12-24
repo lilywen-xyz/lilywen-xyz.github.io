@@ -17,14 +17,19 @@ function fit(canvas) {
   const c = canvas.getContext('2d'); c.setTransform(q,0,0,q,0,0);
   return [c,w,h];
 }
-const start = draw => { const go = () => { seed = 11; draw(); }; document.fonts.ready.then(go); addEventListener('resize', go); };
+const start = draw => {
+  const go = () => { seed = 11; draw(); };
+  document.fonts.ready.then(go);
+  new ResizeObserver(go).observe(document.querySelector('canvas'));
+  still.addEventListener('change', go);
+};
 
 // North Bay hills above the water; Brooklyn in the reflection. Fills whatever size the canvas is.
-// Only the water moves, slowly: the red light on the water, the city's reflection, and now and then a lit window.
 const still = matchMedia('(prefers-reduced-motion: reduce)');
 let running = 0;
 start(() => {
-  const [view,w,h] = fit(document.querySelector('canvas')), q = min(2, devicePixelRatio || 1);
+  const canvas = document.querySelector('canvas');
+  const [view,w,h] = fit(canvas), q = min(2, devicePixelRatio || 1);
   const sheet = () => { const e = document.createElement('canvas'); e.width = Math.ceil(w*q); e.height = Math.ceil(h*q); const x = e.getContext('2d'); x.scale(q,q); return x; };
   const back = sheet(), middle = sheet(), front = sheet(), sea = sheet(), grain = sheet();
   let c = back;
@@ -43,6 +48,14 @@ start(() => {
   const sun = c.createLinearGradient(0,sy-sr,0,sy+sr); sun.addColorStop(0,'#fb5a30'); sun.addColorStop(1,'#d8391f');
   c.fillStyle = sun; c.beginPath(); c.arc(sx,sy,sr,0,7); c.fill();
 
+  // Warm light sits behind the hills, with a sharp, stationary edge to the disk.
+  const haloRadius = sr*3.15;
+  const halo = view.createRadialGradient(sx,sy,0,sx,sy,haloRadius);
+  halo.addColorStop(0,'rgba(255,181,96,.42)');
+  halo.addColorStop(sr/haloRadius,'rgba(255,141,67,.27)');
+  halo.addColorStop(.52,'rgba(255,128,65,.095)');
+  halo.addColorStop(1,'rgba(255,128,65,0)');
+
   // Long, uneven ridgelines: one mountain with a slow shoulder, then lower folds.
   const peak = (X,m,l,r) => { const d = X-m; return exp(-((d/(d<0?l:r))**2)); };
   const ridge = [
@@ -51,7 +64,7 @@ start(() => {
     X => .6 + 5.5*fbm(X/21+8,8)**1.5*1.5 + .4*noise(X/1.7,7)
   ];
   [['#3b7d6b','#2f6959'],['#1f4c41','#183d34'],['#0d211d','#0a1b18']].forEach(([a,b],k) => {
-    c = [back,middle,front][k];
+    c = k === 2 ? front : middle;
     const g = c.createLinearGradient(0,water-u*20,0,water), f = ridge[k]; g.addColorStop(0,a); g.addColorStop(1,b);
     c.fillStyle = g; c.beginPath(); c.moveTo(0,water);
     for (let x = 0; x <= w+2; x += 1.5) c.lineTo(x, water-f(x/u)*u);
@@ -115,25 +128,68 @@ start(() => {
       g.fillStyle = p.col; g.fillRect(p.x-.5,p.y-.5,.4*u+1,.7*u+1); g.fillStyle = rgb([250,206,112],p.a); g.fillRect(p.x,p.y,.4*u,.7*u);
     }
   };
+  const reflectionGlow = view.createRadialGradient(0,0,0,0,0,1);
+  reflectionGlow.addColorStop(0,'rgba(255,161,78,.56)');
+  reflectionGlow.addColorStop(.32,'rgba(255,128,57,.37)');
+  reflectionGlow.addColorStop(.65,'rgba(255,104,45,.11)');
+  reflectionGlow.addColorStop(1,'rgba(255,104,45,0)');
   const frame = t => { // t is in seconds
-    put(back); put(middle); put(front); put(sea);
+    const pulse = .5 + .5*sin(t*2*PI/9.5);
+    put(back);
+    view.globalAlpha = .83;
+    view.fillStyle = halo;
+    view.fillRect(sx-haloRadius,sy-haloRadius,haloRadius*2,haloRadius*2);
+    // Keep the halo steady. Only the disk and its reflection breathe.
+    view.beginPath();
+    view.arc(sx,sy,sr,0,2*PI);
+    view.globalAlpha = 1;
+    view.fillStyle = sun;
+    view.fill();
+    view.globalAlpha = .28*pulse;
+    view.fillStyle = '#ffb560';
+    view.fill();
+    view.globalAlpha = 1;
+    put(middle); put(front); put(sea);
     for (let y = 0; y < oh; y += 1) { // slow ripples, a little wider with depth
       const deep = y/oh, slip = u*(.03+.17*deep)*sin(y/u*1.9+2*noise(y/u*.5,6)-t*.9);
       view.globalAlpha = .96-.3*deep; view.drawImage(o, 0, max(0,(oh-y-1)*q), w*q, q, slip, water+y, w, 1);
     }
     // The light on the water: a disc that sways and splits, then a trail of glints below it.
+    const reflectedSun = rgb(mix([238,82,50],[250,102,59],pulse));
+    const reflectedTrail = rgb(mix([240,105,74],[250,121,83],pulse));
     const mid = (water-sy)*.92, step = u*.52;
+    // Spread a softer wash across the water beneath the sharp reflected glints.
+    view.save();
+    view.translate(sx,water+mid+u);
+    view.scale(sr*3.925,(oh-mid-u)*.925);
+    view.globalCompositeOperation = 'screen';
+    view.globalAlpha = .52;
+    view.fillStyle = reflectionGlow;
+    view.fillRect(-1,-1,2,2);
+    view.restore();
     for (let y = mid-sr, i = 0; y < oh-u*.6; y += step, i++) {
       const d = (y-mid)/sr, below = smooth(.92,1.2,d), far = max(0,(y-mid-sr)/(oh-mid-sr));
       const wave = sin(i*.62-t*1.25) + .7*sin(i*1.37+t*.8), swell = noise(i*.45-t*.55, 3);
       const disc = Math.sqrt(max(0,1-d*d))*(1+.035*sin(i*.9-t*1.1)), glint = (.95-.45*far)*smooth(.3,.75,swell);
       const half = sr*max(disc, below*glint*.8); if (half < u*.12) continue;
-      const slip = u*(.07+.1*smooth(-1,1,d)+.95*smooth(0,.35,far))*wave;
-      view.globalAlpha = .93-.38*far; view.fillStyle = d < 1 ? '#ee5232' : '#f0694a';
-      view.beginPath(); view.ellipse(sx+slip, water+y, half, step*.4, 0, 0, 7); view.fill();
-      if (half > sr*.3) view.fillRect(sx+slip-half*.86, water+y-step*.36, half*1.72, step*.72);
+      const sway = .6*wave + .8*sin(i*.24-t*.7); // a slower, longer wave so the whole disc moves, not just its tail
+      const slip = u*((.24+.2*smooth(-1,1,d))*sway + .95*smooth(0,.35,far)*wave);
+      view.globalAlpha = .93-.38*far;
+      view.fillStyle = d < 1 ? reflectedSun : reflectedTrail;
+      const thick = step*lerp(.58,.4,smooth(-.2,.9,d)); // whole near the shore, breaking into bars lower down
+      view.beginPath(); view.ellipse(sx+slip, water+y, half, thick, 0, 0, 7); view.fill();
+      if (half > sr*.3) view.fillRect(sx+slip-half*.86, water+y-thick*.9, half*1.72, thick*1.8);
     }
-    view.globalAlpha = 1; view.fillStyle = 'rgba(8,16,24,.85)'; view.fillRect(0,water-u*.1,w,u*.2);
+    // The waterline: a pale, broken thread of foam rather than a ruled edge.
+    view.globalAlpha = 1; view.strokeStyle = 'rgba(214,226,222,.45)'; view.lineWidth = max(1,u*.09); view.lineCap = 'round';
+    view.beginPath();
+    for (let x = 0, on = false; x <= w; x += 2) {
+      const X = x/u, show = noise(X/3.1,40) > .38 && hash(floor(X/.45),41) > .12;
+      const y = water + u*.16*(noise(X/1.3,42)-.5) + u*.1*(noise(X*2.2,43)-.5);
+      if (show) on ? view.lineTo(x,y) : view.moveTo(x,y);
+      on = show;
+    }
+    view.stroke();
     put(grain);
   };
   cancelAnimationFrame(running);
@@ -141,7 +197,7 @@ start(() => {
   let last = -1;
   const loop = now => {
     running = requestAnimationFrame(loop);
-    const t = now/1000; if (t-last < 1/31 || scrollY > h) return;
+    const t = now/1000; if (t-last < 1/31 || canvas.getBoundingClientRect().bottom <= 0) return;
     last = t; light(t); frame(t);
   };
   frame(performance.now()/1000); running = requestAnimationFrame(loop);
