@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 32 32">
   <title>Lily Wen</title>
-  <rect width="32" height="32" rx="7" fill="#163f36"/>
-  <path d="M7 7h8v1.3h-2.3v15.4h4c3 0 4.6-1.7 5.1-4.7H23V25H7v-1.3h2.3V8.3H7z" fill="#efe9da"/>
-  <circle cx="20.6" cy="11.4" r="3.3" fill="#ff693e"/>
+  <rect width="32" height="32" rx="7" fill="#121a2e"/>
+  <path d="M7 7h8v1.3h-2.3v15.4h4c3 0 4.6-1.7 5.1-4.7H23V25H7v-1.3h2.3V8.3H7z" fill="#ece7d8"/>
+  <circle cx="20.6" cy="11.4" r="3.3" fill="#ff8054"/>
 </svg>
