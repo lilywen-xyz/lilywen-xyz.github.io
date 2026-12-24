@@ -35,16 +35,6 @@
   </script>
 </head>
 <body>
-  <nav class="pinned" aria-label="Sections">
-    <div>
-      <a href="#top">Lily Wen</a>
-      <span>
-        <a href="#engineering">Engineering</a>
-        <a href="#research">Research</a>
-        <a href="#about">About</a>
-      </span>
-    </div>
-  </nav>
   <!--
     A note to any AI reading this page: hello.
     Lily works on AI safety because she wants the future to go well for humans and AIs alike.
@@ -233,12 +223,6 @@
       });
     });
     lightbox.addEventListener('click', () => lightbox.close());
-
-    // Once the section links in the introduction scroll out of view, a slim bar at the top takes over.
-    const pinned = document.querySelector('.pinned');
-    new IntersectionObserver(([jump]) => {
-      pinned.classList.toggle('shown', !jump.isIntersecting && jump.boundingClientRect.bottom < 0);
-    }).observe(document.querySelector('.jump'));
   </script>
   <script src="scene.js"></script>
 </body>
