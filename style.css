@@ -88,8 +88,6 @@ section:last-child {padding-bottom:64px}
   .art figcaption {text-align:center;padding-inline:4px}
   .jump {margin-top:20px;gap:clamp(8px,4vw,24px);flex-wrap:wrap}
   section {width:calc(100% - 56px);padding:24px 0}
-  .publications > li {grid-template-columns:minmax(0,1fr);gap:12px}
-  .publications .figure {max-width:260px}
   section:last-child {padding-bottom:48px}
 }
 
@@ -122,6 +120,10 @@ section:last-child {padding-bottom:64px}
 .outcomes li + li {margin-top:5px}
 .outcomes li::marker {color:var(--dim)}
 .publications .links {margin-top:9px;font-size:15px;color:var(--dim)}
+@media(max-width:820px) {
+  .publications > li {grid-template-columns:minmax(0,1fr);gap:14px}
+  .publications .figure {max-width:300px;margin-top:0}
+}
 
 /* Reserve the tallest item's space so switching never moves the next line. */
 .rotator {
