@@ -85,19 +85,40 @@
       <h2 id="research">Research</h2>
       <ol class="publications">
         <li>
-          <h3><a href="https://aivillageblog.substack.com/p/where-did-the-time-go-a-naturalistic">Where did the time go? A naturalistic study of <mark>AI goal drift</mark> across real-world goals</a></h3>
-          <div class="meta"><time datetime="2026-12">Dec 2026</time> · Sage Future · <span>SPAR Spring 2026</span></div>
-          <p>We tracked how 44 AI agents spent their time over four months and when they drifted from their goals. We also shared our findings on <a href="https://www.lesswrong.com/posts/8wzcgn4BCndczhrHp/where-did-the-time-go-a-naturalistic-study-of-ai-goal-drift">LessWrong</a>. The study was featured in <a href="https://www.foreland.media/editorial/the-human-in-the-loop-was-on-the-guest-list">FORELAND</a> and <a href="https://thezvi.substack.com/p/write-wedding">Don’t Worry About the Vase</a>.</p>
+          <a class="figure" href="figures/goal-drift.png"><img src="figures/goal-drift.png" width="1400" height="940" loading="lazy" alt="Chart of all 44 agents: capability against share of working time spent drifting."></a>
+          <div>
+            <h3><a href="https://aivillageblog.substack.com/p/where-did-the-time-go-a-naturalistic">Where did the time go? A naturalistic study of <mark>AI goal drift</mark> across real-world goals</a></h3>
+            <div class="meta"><time datetime="2026-12">Dec 2026</time> · Mentored by <a href="https://www.linkedin.com/in/shoshannahtekofsky/">Shoshannah Tekofsky</a>, Sage Future · <span>SPAR Spring 2026</span></div>
+            <ul class="outcomes">
+              <li>We tracked how 44 AI agents in the AI Village spent four months of open-ended work, and when they drifted from their goals.</li>
+              <li>Agents spent 52.3% of their working time off-goal, and every agent drifted at some point. The biggest trigger (34% of drift time) was finishing a task, seeing no next step and waiting.</li>
+            </ul>
+            <p class="links"><a href="https://aivillageblog.substack.com/p/where-did-the-time-go-a-naturalistic">Post</a> · <a href="https://www.lesswrong.com/posts/8wzcgn4BCndczhrHp/where-did-the-time-go-a-naturalistic-study-of-ai-goal-drift">LessWrong</a> · Featured in <a href="https://www.foreland.media/editorial/the-human-in-the-loop-was-on-the-guest-list">FORELAND</a> and <a href="https://thezvi.substack.com/p/write-wedding">Don’t Worry About the Vase</a></p>
+          </div>
         </li>
         <li>
-          <h3><a href="https://arxiv.org/abs/2610.14937">Predicting how <mark>model propensities generalize</mark> out of distribution</a></h3>
-          <div class="meta"><time datetime="2026-10">Oct 2026</time> · Center on Long-Term Risk · <span>SPAR Fall 2026</span></div>
-          <p>When we prompt or train a language model to exhibit one trait, what else changes? We measured these spillover effects across 24 traits and tested how well we could predict them. Read the <a href="https://www.lesswrong.com/posts/eD84A7C5jhhXNEhCQ/a-big-case-study-of-propensity-entanglement">LessWrong case study</a>.</p>
+          <a class="figure" href="figures/propensity-spillover.svg"><img src="figures/propensity-spillover.svg" width="1200" height="450" loading="lazy" alt="Diagram of the experiment: build evaluations for 24 propensities, elicit each one and measure the others, then analyze the spillover."></a>
+          <div>
+            <h3><a href="https://arxiv.org/abs/2610.14937">Predicting how <mark>model propensities generalize</mark> out of distribution</a></h3>
+            <div class="meta"><time datetime="2026-10">Oct 2026</time> · Mentored by <a href="https://scholar.google.com/citations?user=K8lmHy0AAAAJ">Niels Warncke</a>, Center on Long-Term Risk · <span>SPAR Fall 2026</span></div>
+            <ul class="outcomes">
+              <li>We elicited 24 behavioral traits in three language models using four methods, from system prompts to fine-tuning, and measured how each one shifted the other traits.</li>
+              <li>Off-target shifts were about a quarter the size of the intended one. They were best predicted by applying the same method to a different model (ρ = 0.71 for fine-tuning).</li>
+            </ul>
+            <p class="links"><a href="https://arxiv.org/abs/2610.14937">Paper</a> · <a href="https://www.lesswrong.com/posts/eD84A7C5jhhXNEhCQ/a-big-case-study-of-propensity-entanglement">LessWrong</a> · <a href="https://github.com/nielsrolf/propensity-spillover">Code</a></p>
+          </div>
         </li>
         <li>
-          <h3><a href="https://www.lesswrong.com/posts/osTjiPkL7cwNjfoyv/systems-dynamics-model-for-pausing-ai">Systems Dynamics Model for <mark>Pausing AI</mark></a></h3>
-          <div class="meta"><time datetime="2026-06">Jun 2026</time> · PauseAI · <span>AI Safety Camp 11</span></div>
-          <p>We modeled how advances in AI could lead to public harm, how regulators might respond, and how those responses could shape further AI development.</p>
+          <a class="figure" href="figures/pausing-ai-loops.png"><img src="figures/pausing-ai-loops.png" width="921" height="789" loading="lazy" alt="Causal loop diagram linking capabilities, safety, economics, public grievance, activism, vested interests and regulation."></a>
+          <div>
+            <h3><a href="https://www.lesswrong.com/posts/osTjiPkL7cwNjfoyv/systems-dynamics-model-for-pausing-ai">Systems Dynamics Model for <mark>Pausing AI</mark></a></h3>
+            <div class="meta"><time datetime="2026-06">Jun 2026</time> · Mentored by <a href="https://www.lesswrong.com/users/willpetillo">Will Petillo</a>, PauseAI · <span>AI Safety Camp 11</span></div>
+            <ul class="outcomes">
+              <li>We built a system dynamics model of the feedback loops linking AI capabilities, public harm and regulation.</li>
+              <li>The path from capability advances to governance has many steps, each with falloff and delay. Incident response speed and transparency were among the highest-leverage governance variables.</li>
+            </ul>
+            <p class="links"><a href="https://www.lesswrong.com/posts/osTjiPkL7cwNjfoyv/systems-dynamics-model-for-pausing-ai">LessWrong post</a></p>
+          </div>
         </li>
       </ol>
     </section>
@@ -118,6 +139,7 @@
         <span hidden id="favorite-hint">Cycle through favorite movie, song, and pastry</span></p>
     </section>
   </main>
+  <dialog class="lightbox" aria-label="Figure"><img alt=""></dialog>
   <script>
     // Keep the address out of the initial markup and idle link list.
     const emailLink = document.getElementById('email');
@@ -178,6 +200,20 @@
       });
       reduceMotion.addEventListener('change', stopCycle);
     });
+
+    // Clicking a research figure opens a larger copy over the page; click anywhere or press Escape to close it.
+    const lightbox = document.querySelector('.lightbox');
+    document.querySelectorAll('.publications .figure').forEach(link => {
+      link.addEventListener('click', event => {
+        if (event.metaKey || event.ctrlKey || event.shiftKey || !lightbox.showModal) return;
+        event.preventDefault();
+        const picture = lightbox.querySelector('img');
+        picture.src = link.href;
+        picture.alt = link.querySelector('img').alt;
+        lightbox.showModal();
+      });
+    });
+    lightbox.addEventListener('click', () => lightbox.close());
   </script>
   <script src="scene.js"></script>
 </body>
