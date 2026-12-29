@@ -18,12 +18,14 @@
   --panel:color-mix(in srgb,var(--ink) 6%,transparent);
   width:calc(100% - 56px);max-width:720px;margin:0 auto;padding:36px 0 88px;
   line-height:1.58;overflow-wrap:break-word;
+  color:#bfc1c4; /* softer than the headings and bold text, so those stand out */
 }
 .post .home {font-size:16px;color:var(--dim)}
 .post h1 {margin-top:44px;font-size:31.5px;line-height:1.15;text-wrap:wrap}
 .post .date {margin:10px 0 30px;color:var(--dim);font:13px/1.5 system-ui,sans-serif}
 .post h2 {margin:52px 0 14px;line-height:1.25;text-wrap:wrap}
 .post :is(p,ul) {margin:0 0 1em}
+.post :is(h1,h2,h3,strong,figcaption) {color:#fffaf0}
 .post strong {font-weight:600}
 .post ul {padding-left:1.1em}
 .post li + li {margin-top:.5em}
@@ -53,11 +55,14 @@
   .post .hero:has(.info[aria-expanded=true]) figcaption {display:block}
 }
 .post .tldr {padding:20px 22px;background:var(--panel);border-radius:6px}
-.post .tldr p {margin:0}
+.post .tldr p {margin:0;color:#fffaf0}
+
+/* Three dots between the summary and the post itself */
 .post .break {
-  width:54px;height:6px;margin:38px auto;border:0;
+  width:54px;height:6px;margin:38px auto 0;border:0;
   background:radial-gradient(circle,#ff9a73 2.5px,transparent 3px) 0 0/18px 6px;
 }
+.post .break + h2 {margin-top:34px}
 
 /* Footnote: the number opens the note below its paragraph */
 .post .ref {
@@ -71,10 +76,13 @@
 .post .note a:is(:hover,:focus-visible) {color:#ff9a73}
 
 /* Screenshots have white backgrounds, so they are dimmed a little to sit on the dark page */
-.post .shots {display:grid;gap:10px;margin:0 0 1.2em}
+.post .shots {display:grid;gap:10px;margin:4px 0 16px}
 .post .shots a {display:block;padding:8px 10px;background:#fff;border-radius:4px;filter:brightness(.9)}
 .post .shots img {display:block;width:100%;height:auto}
 .post .prompt {margin:0 0 1em;padding:14px 18px;background:var(--panel);border-radius:6px;font-style:italic}
+.post .prompt > :last-child {margin-bottom:0}
+.post .prompts {padding:0;list-style:none}
+.post .prompts .prompt {margin-top:8px}
 
 /* Optional detail, closed until asked for */
 .post details {margin:0 0 1em;border-block:1px solid var(--line);font-size:16px;line-height:1.5}
@@ -84,6 +92,18 @@
 .post summary::before {content:"+";flex:none;width:.7em;text-align:center;color:#ff9a73}
 .post details[open] > summary::before {content:"–"}
 .post summary:hover {color:var(--ink)}
+/* Whole sections that open from their heading */
+.post .section {font-size:18px;line-height:1.58}
+.post .section > summary {align-items:baseline;gap:.7em;padding:16px 0}
+.post .section > summary::before {font-size:20px;line-height:1}
+.post .section > summary h3 {margin:0;font-size:20px;font-weight:400;line-height:1.3}
+.post .section > summary:hover h3 {color:#ff9a73}
+.post .body {padding:4px 0 18px}
+.post .body > :last-child {margin-bottom:0}
+/* Inside a bullet: no rules, and the summary reads as a link */
+.post .inline {margin:2px 0 0;border:0}
+.post .inline summary {width:fit-content;gap:.4em;padding:2px 0}
+.post .inline .prompt {margin:8px 0 0}
 .post .detail {padding:2px 0 14px 1.3em}
 .post .detail > :last-child {margin-bottom:0}
 
@@ -93,10 +113,10 @@
 .post :is(th,td) + :is(th,td) {padding-left:16px;text-align:right}
 .post .tried td:last-child {width:7.5em}
 
-/* Bar charts */
-.post .chart {margin:26px 0 28px;font:13px/1.4 system-ui,sans-serif}
-.chart figcaption {margin-bottom:12px;font:18px/1.4 Newsreader,Georgia,serif}
-.chart figcaption span {display:block;color:var(--dim);font:13px/1.5 system-ui,sans-serif}
+/* Bar charts, each on a card darker than the page; prompts sit on a lighter one */
+.post .chart {margin:26px 0 28px;padding:20px 22px;background:#0b101e;border-radius:6px;font:13px/1.4 system-ui,sans-serif}
+.chart figcaption {margin-bottom:14px;font-size:15px;font-weight:600}
+.chart figcaption span {display:block;margin-top:2px;color:var(--dim);font-size:13px;font-weight:400}
 .chart .key {display:flex;flex-wrap:wrap;gap:4px 18px;margin:0 0 14px;color:var(--dim)}
 .chart .key span::before {content:"";display:inline-block;width:10px;height:10px;margin-right:7px;border-radius:2px;background:var(--bar)}
 .chart .a {--bar:#7d879c}
@@ -112,6 +132,7 @@
   .post {padding-top:24px}
   .post h1 {margin-top:32px}
   .post .tldr {padding:16px 18px}
+  .post .chart {padding:16px 18px}
   .chart .group {grid-template-columns:minmax(0,1fr);gap:4px}
   .post .tried td:last-child {width:4.6em}
   .post .scores {font-size:14.5px}
