@@ -20,7 +20,8 @@
   line-height:1.58;overflow-wrap:break-word;
   color:#bfc1c4; /* softer than the headings and bold text, so those stand out */
 }
-.post .home {font-size:16px;color:var(--dim)}
+.post .home {font-size:16px;color:var(--dim);text-decoration:none}
+.post .home:is(:hover,:focus-visible) {color:#ff9a73}
 .post h1 {margin-top:44px;font-size:31.5px;line-height:1.15;text-wrap:wrap}
 .post .date {margin:10px 0 30px;color:var(--dim);font:13px/1.5 system-ui,sans-serif}
 .post h2 {margin:52px 0 14px;line-height:1.25;text-wrap:wrap}

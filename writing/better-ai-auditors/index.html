@@ -20,10 +20,10 @@
 </head>
 <body>
   <main class="post">
-    <a class="home" href="../../">Lily Wen</a>
+    <a class="home" href="../../"><span aria-hidden="true">←</span> Home</a>
     <article>
       <h1>Can better prompts make weaker models good auditors?</h1>
-      <p class="date"><time datetime="2026-12">Dec 2026</time></p>
+      <p class="date">Lily Wen · <time datetime="2026-12-28">Dec 28, 2026</time></p>
       <figure class="hero">
         <div class="frame">
           <a href="auditing-data.png"><img src="auditing-data.png" width="2880" height="1228" alt="A dense field of thin pale vertical lines on black, one row per AI agent, with 39 small orange marks showing misalignment incidents."></a>
@@ -237,10 +237,12 @@
       <h2>My takeaways</h2>
       <ul>
         <li>Models are much <strong>better at finding something that’s there</strong> than at confirming that it isn’t. Clarify early when “nothing happened” is an acceptable answer.</li>
+        <li><strong>Don’t use LLMs for simple counting</strong>. Some models got nearly everything right, but a script is more reliable.</li>
         <li>A model can write down the <strong>right evidence and still give the wrong verdict</strong>. Asking for the facts separately from the verdict helps debug whether a clearer definition is the problem.</li>
+        <li>If an auditor raises too many false alarms, <strong>ask for a 0–100 score before the verdict</strong>. It helped some models. Saying lives are at risk also worked, but I’m not a fan of lying to agents.</li>
         <li><strong>General advice</strong> like “double-check” or “argue against yourself” <strong>did little</strong> on these tasks, and neither did higher-effort thinking. My guess is that the model just thinks in the same way for longer. The changes that helped most made the definition clearer or changed how sure the model had to be.</li>
         <li>Small prompt tweaks can bring a weaker model closer to the top, but <strong>not on all types of errors</strong>. On misalignment, the best prompt brought Haiku 5.5’s total errors (7 and 8) close to Fable 5.2’s with the original prompt (6), though Haiku still missed more real incidents.</li>
-        <li>The simplest fix may be generally <strong>choosing the best model for the job</strong> in the first place.</li>
+        <li>The simplest fix may be generally <strong>choosing the best model for the job</strong> in the first place. Gemini 4 Argon, Gemini 4 Neon and Claude Fable 5.2 did best in my tests.</li>
       </ul>
     </article>
   </main>
