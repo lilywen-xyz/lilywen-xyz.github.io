@@ -99,6 +99,11 @@ section:last-child {padding-bottom:64px}
   .publications .figure {max-width:300px;margin-top:0}
 }
 
+.posts {list-style:none;margin:0;padding:0;display:grid;gap:24px}
+.posts h3 {margin:0;font:inherit;text-wrap:pretty}
+.posts .meta {margin:4px 0 6px;color:var(--dim);font:13px/1.5 system-ui,sans-serif}
+.posts p {font-size:16.5px;line-height:1.45}
+
 /* Reserve the tallest item's space so switching never moves the next line. */
 .rotator {
   display:inline-grid;vertical-align:baseline;text-align:left;max-width:100%;
