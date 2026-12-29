@@ -16,24 +16,24 @@
 .post {
   --line:color-mix(in srgb,var(--ink) 21%,transparent);
   --panel:color-mix(in srgb,var(--ink) 6%,transparent);
-  width:calc(100% - 56px);max-width:720px;margin:0 auto;padding:36px 0 88px;
-  line-height:1.58;overflow-wrap:break-word;
+  width:calc(100% - 56px);max-width:860px;margin:0 auto;padding:36px 0 96px;
+  font-size:19px;line-height:1.7;overflow-wrap:break-word;
   color:#bfc1c4; /* softer than the headings and bold text, so those stand out */
 }
 .post .home {font-size:16px;color:var(--dim);text-decoration:none}
 .post .home:is(:hover,:focus-visible) {color:#ff9a73}
-.post h1 {margin-top:44px;font-size:31.5px;line-height:1.15;text-wrap:wrap}
+.post h1 {margin-top:44px;font-size:36px;line-height:1.15;text-wrap:wrap}
 .post .date {margin:10px 0 30px;color:var(--dim);font:13px/1.5 system-ui,sans-serif}
-.post h2 {margin:52px 0 14px;line-height:1.25;text-wrap:wrap}
-.post :is(p,ul) {margin:0 0 1em}
+.post h2 {margin:64px 0 18px;font-size:26px;line-height:1.25;text-wrap:wrap}
+.post :is(p,ul) {margin:0 0 1.25em}
 .post :is(h1,h2,h3,strong,figcaption) {color:#fffaf0}
 .post strong {font-weight:600}
 .post ul {padding-left:1.1em}
-.post li + li {margin-top:.5em}
+.post li + li {margin-top:.75em}
 .post li::marker {color:var(--dim)}
 .post code {font:.86em/1.4 ui-monospace,Menlo,Consolas,monospace}
 
-.post .hero {margin:0 0 30px}
+.post .hero {margin:0 0 36px}
 .post .hero img {display:block;width:100%;height:auto;border-radius:4px}
 .post .hero,.hero .frame {position:relative}
 /* A plus, as on the collapsed sections; it turns into a cross while the caption is open */
@@ -56,15 +56,15 @@
   .post .hero figcaption {display:none;position:static;width:auto;margin-top:10px;padding:0;background:none;color:var(--dim)}
   .post .hero:has(.info[aria-expanded=true]) figcaption {display:block}
 }
-.post .tldr {padding:20px 22px;background:var(--panel);border-radius:6px}
+.post .tldr {padding:28px 32px;background:var(--panel);border-radius:6px}
 .post .tldr p {margin:0;color:#fffaf0}
 
 /* Three dots between the summary and the post itself */
 .post .break {
-  width:54px;height:6px;margin:38px auto 0;border:0;
+  width:54px;height:6px;margin:48px auto 0;border:0;
   background:radial-gradient(circle,#ff9a73 2.5px,transparent 3px) 0 0/18px 6px;
 }
-.post .break + h2 {margin-top:34px}
+.post .break + h2 {margin-top:42px}
 
 /* Footnote: the number opens the note below its paragraph */
 .post .ref {
@@ -87,15 +87,15 @@
 .post .prompts .prompt {margin-top:8px}
 
 /* Optional detail, closed until asked for */
-.post details {margin:0 0 1em;border-block:1px solid var(--line);font-size:16px;line-height:1.5}
-.post details + details {margin-top:calc(-1em - 1px)}
+.post details {margin:0 0 1.5em;border-block:1px solid var(--line);font-size:17px;line-height:1.6}
+.post details + details {margin-top:calc(-1.5em - 1px)}
 .post summary {display:flex;gap:.6em;padding:10px 0;color:var(--dim);cursor:pointer;list-style:none}
 .post summary::-webkit-details-marker {display:none}
 .post summary::before {content:"+";flex:none;width:.7em;text-align:center;color:#ff9a73}
 .post details[open] > summary::before {content:"–"}
 .post summary:hover {color:var(--ink)}
 /* Whole sections that open from their heading */
-.post .section {font-size:18px;line-height:1.58}
+.post .section {font-size:19px;line-height:1.7}
 .post .section > summary {align-items:baseline;gap:.7em;padding:16px 0}
 .post .section > summary::before {font-size:20px;line-height:1}
 .post .section > summary h3 {margin:0;font-size:20px;font-weight:400;line-height:1.3}
@@ -131,6 +131,7 @@
 .post .chart .source {margin:14px 0 0;color:var(--dim)}
 .visually-hidden {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
 @media(max-width:560px) {
+  .post,.post .section {font-size:18px;line-height:1.62}
   .post {padding-top:24px}
   .post h1 {margin-top:32px}
   .post .tldr {padding:16px 18px}
