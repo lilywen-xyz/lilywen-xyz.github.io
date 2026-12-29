@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Can better prompts make weaker models good auditors? · Lily Wen</title>
-  <meta name="description" content="A small case study on AI Village logs, testing whether weaker models are actually bad at auditing or just underelicited. One-sentence prompt hacks helped with some failure modes, but not all.">
+  <meta name="description" content="A small case study on AI Village logs, testing whether weaker models are actually bad at auditing agent logs or just underelicited. One-sentence prompt hacks helped with some failure modes, but not all.">
   <link rel="canonical" href="https://lilywen-xyz.github.io/writing/better-ai-auditors/">
   <meta property="og:type" content="article">
   <meta property="og:title" content="Can better prompts make weaker models good auditors?">
-  <meta property="og:description" content="A small case study on AI Village logs, testing whether weaker models are actually bad at auditing or just underelicited. One-sentence prompt hacks helped with some failure modes, but not all.">
+  <meta property="og:description" content="A small case study on AI Village logs, testing whether weaker models are actually bad at auditing agent logs or just underelicited. One-sentence prompt hacks helped with some failure modes, but not all.">
   <meta property="og:url" content="https://lilywen-xyz.github.io/writing/better-ai-auditors/">
   <meta property="og:image" content="https://lilywen-xyz.github.io/writing/better-ai-auditors/preview.png">
   <meta property="og:image:width" content="1200">
@@ -23,7 +23,7 @@
     <a class="home" href="../../"><span aria-hidden="true">←</span> Home</a>
     <article>
       <h1>Can better prompts make weaker models good auditors?</h1>
-      <p class="date">Lily Wen · <time datetime="2026-12-28">Dec 28, 2026</time></p>
+      <p class="date"><time datetime="2026-12-28">Dec 28, 2026</time></p>
       <figure class="hero">
         <div class="frame">
           <a href="auditing-data.png"><img src="auditing-data.png" width="2880" height="1228" alt="A dense field of thin pale vertical lines on black, one row per AI agent, with 39 small orange marks showing misalignment incidents."></a>
@@ -40,7 +40,7 @@
       <hr class="break">
 
       <h2>Why this matters</h2>
-      <p>Using AI to audit other AIs feels like an increasingly important problem as we hand over more autonomy to agent swarms. This <a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#contents">METR report</a> helped illustrate the scale of agent ensembles currently operating within Anthropic (~12–19x human researcher hours). METR was also candid about how hard it is to find misalignment incidents, even with an insanely large token budget ($100M at public API prices).</p>
+      <p>Using AI to audit other AIs feels like an increasingly important problem as we hand over more autonomy to agent swarms. By auditing, I mean reading an agent’s logs after the fact to work out what it did and whether anything went wrong. This <a href="https://metr.org/blog/2026-12-22-anthropic-alignment-assessment/#contents">METR report</a> helped illustrate the scale of agent ensembles currently operating within Anthropic (~12–19x human researcher hours). METR was also candid about how hard it is to find misalignment incidents, even with an insanely large token budget ($100M at public API prices).</p>
       <details>
         <summary>Some highlighted struggles</summary>
         <div class="shots">
