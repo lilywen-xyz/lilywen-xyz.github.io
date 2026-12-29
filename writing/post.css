@@ -37,13 +37,14 @@
 .post .hero img {display:block;width:100%;height:auto;border-radius:4px}
 .post .hero,.hero .frame {position:relative}
 /* A plus, as on the collapsed sections; it turns into a cross while the caption is open */
-.hero .info {position:absolute;left:14px;bottom:14px;padding:0;border:0;background:none;color:#ff9a73;cursor:pointer}
-.hero .info::after {content:"";position:absolute;inset:-14px}
+.hero .info {position:absolute;left:12px;bottom:12px;padding:8px;border:0;border-radius:4px;background:#05070d;color:#ff9a73;cursor:pointer}
+.hero .info::after {content:"";position:absolute;inset:-6px}
 .hero .info svg {display:block;transition:transform 200ms ease}
 .hero .info[aria-expanded=true] svg {transform:rotate(45deg)}
-/* The lower left of the image is empty, so the caption sits there */
+/* The caption opens beside the plus, on a dark patch so it reads over the numbers */
 .post .hero figcaption {
-  position:absolute;left:44px;bottom:12px;width:min(270px,38%);
+  position:absolute;left:52px;bottom:12px;width:min(370px,60%);
+  padding:10px 14px;border-radius:4px;background:#05070d;
   color:var(--ink);font:13px/1.5 system-ui,sans-serif;text-wrap:pretty;
   visibility:hidden;opacity:0;transition:opacity 200ms ease,visibility 200ms;
 }
@@ -52,7 +53,7 @@
   .post .hero:is(:hover,:focus-within) figcaption {visibility:visible;opacity:1}
 }
 @media(max-width:680px) {
-  .post .hero figcaption {display:none;position:static;width:auto;margin-top:10px;color:var(--dim)}
+  .post .hero figcaption {display:none;position:static;width:auto;margin-top:10px;padding:0;background:none;color:var(--dim)}
   .post .hero:has(.info[aria-expanded=true]) figcaption {display:block}
 }
 .post .tldr {padding:20px 22px;background:var(--panel);border-radius:6px}
