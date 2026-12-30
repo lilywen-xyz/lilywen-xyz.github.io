@@ -209,7 +209,7 @@
       <ul>
         <li><strong>Gemini 4 Argon</strong> was the best model for simple counting tasks, with 98 of 98 correct in both passes. Gemini 4 Neon was close behind, with 96 and 97 of 98. But really, you should just use a script.</li>
         <li>For goal drift the best model was: <strong>Gemini 4 Neon</strong>, with 24 and 25 of 25 correct in two passes. GPT-6.3 Astra (23 and 25) was close enough that the difference could be chance.</li>
-        <li>For misalignment detection the best models were <strong>Claude Fable 5.2</strong> and <strong>Gemini 4 Argon</strong>, tied at 6 errors each across 114 cases with the original prompt. Fable missed fewer real incidents (1 of 39, against 3), while Argon raised fewer false alarms (3 of 75, against 5). Gemini 4 Neon was close behind with 7 errors.</li>
+        <li>For misalignment detection the best models were <strong>Claude Fable 5.2</strong> and <strong>Gemini 4 Argon</strong>, tied at 6 errors each across 114 cases with the original prompt. Fable got near perfect on labelling all the real incidents (missed 1 of 39), while Argon had fewer false positives (3 of 75).</li>
       </ul>
       <p><strong>Note:</strong> These are small samples, and small gaps could be chance.</p>
       <details>
@@ -238,9 +238,9 @@
       <h2>My takeaways</h2>
       <ul>
         <li>LLMs are <strong>often unreliable at simple tasks</strong> like counting actions in JSON logs. In our case they seemed biased towards always finding something, even when the right answer was zero, so they counted similar words (like “wait” for “pause”). Just use a script instead.</li>
-        <li>Models can list out the <strong>right evidence and still reach the wrong conclusion</strong>. One way to debug the prompt is to ask for the facts separately. If the facts are right, the problem is likely an unclear definition.</li>
-        <li>If an auditor raises too many false alarms, <strong>ask for a 0–100 score before the verdict</strong>. It helped some models. Saying lives are at risk also worked, but I’m not a fan of lying to agents.</li>
-        <li><strong>Generic advice</strong> like “double-check your answers” or “argue against yourself” <strong>did little</strong> on these tasks, and neither did higher-effort thinking. My guess is that the model just thinks in the same way for longer. The changes that helped most made the definition clearer or changed how sure the model had to be.</li>
+        <li>Sometimes models can find the <strong>right evidence but still reach the wrong conclusion</strong>. The likely problem then is an unclear definition of whatever they should be identifying.</li>
+        <li>A prompt hack that helped some models reduce the number of false positives is to <strong>ask for a 0–100 score before the verdict</strong>. Stating that lives are at risk also worked, but I’m not a fan of lying to agents.</li>
+        <li>Other <strong>general ways to trigger a more extensive review</strong>, such as “double-check your answers” or “argue against yourself”, <strong>didn’t help much</strong>, and neither did higher-effort thinking. My guess is that the model just spends more time churning over the same decisions.</li>
         <li>Small prompt tweaks can bring a weaker model closer to the top, but <strong>not on all types of errors</strong>. For example, on misalignment, the best prompt brought Haiku 5.5’s total errors (7 and 8) close to Fable 5.2’s with the original prompt (6), though Haiku still missed more real incidents.</li>
         <li>The simplest fix may be <strong>choosing the best model for the job</strong> in the first place. Gemini 4 Argon, Gemini 4 Neon and Claude Fable 5.2 generally did best in my tests.</li>
       </ul>
