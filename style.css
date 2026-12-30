@@ -55,6 +55,7 @@ a:hover,a:focus-visible {
 main {position:relative}
 
 section:last-child {padding-bottom:64px}
+section .updated {margin-top:36px;color:var(--dim);font:13px/1.5 system-ui,sans-serif}
 @media(max-width:820px) {
   .opening {padding:30px 0 30px}
   .bio {width:calc(100% - 56px)}
