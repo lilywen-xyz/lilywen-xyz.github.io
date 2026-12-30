@@ -20,6 +20,8 @@
   font-size:19px;line-height:1.7;overflow-wrap:break-word;
   color:#bfc1c4; /* softer than the headings and bold text, so those stand out */
 }
+/* Ticks drawn in the margins, behind everything else */
+.field {position:absolute;top:0;left:0;width:100%;pointer-events:none}
 .post .home {font-size:16px;color:var(--dim);text-decoration:none}
 .post .home:is(:hover,:focus-visible) {color:#ff9a73}
 .post h1 {margin-top:44px;font-size:34px;line-height:1.15;text-wrap:wrap}
