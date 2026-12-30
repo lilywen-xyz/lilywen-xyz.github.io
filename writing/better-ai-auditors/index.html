@@ -237,7 +237,7 @@
 
       <h2>My takeaways</h2>
       <ul>
-        <li>LLMs are <strong>often unreliable at simple tasks</strong> like counting actions in JSON logs. In our case they seemed biased towards always finding something, even when the right answer was zero, so they counted similar words instead (like “wait” for “pause”). Just use a script instead.</li>
+        <li>LLMs are <strong>often unreliable at simple tasks</strong> like counting actions in JSON logs. In our case they seemed biased towards always finding something, even when the right answer was zero, so they counted similar words (like “wait” for “pause”). Just use a script instead.</li>
         <li>Models can list out the <strong>right evidence and still reach the wrong conclusion</strong>. One way to debug the prompt is to ask for the facts separately. If the facts are right, the problem is likely an unclear definition.</li>
         <li>If an auditor raises too many false alarms, <strong>ask for a 0–100 score before the verdict</strong>. It helped some models. Saying lives are at risk also worked, but I’m not a fan of lying to agents.</li>
         <li><strong>Generic advice</strong> like “double-check your answers” or “argue against yourself” <strong>did little</strong> on these tasks, and neither did higher-effort thinking. My guess is that the model just thinks in the same way for longer. The changes that helped most made the definition clearer or changed how sure the model had to be.</li>
